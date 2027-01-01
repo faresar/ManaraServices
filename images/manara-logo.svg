@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#0F4C5C" stroke="#C9923A" stroke-width="4"/>
+  <!-- Radiant light rays -->
+  <line x1="60" y1="16" x2="60" y2="25" stroke="#F4E6CC" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="39" y1="22" x2="45" y2="29" stroke="#F4E6CC" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="81" y1="22" x2="75" y2="29" stroke="#F4E6CC" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="27" y1="36" x2="36" y2="39" stroke="#C9923A" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="93" y1="36" x2="84" y2="39" stroke="#C9923A" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Lighthouse lantern dome -->
+  <path d="M51 39 C51 33 69 33 69 39 Z" fill="#C9923A"/>
+  <rect x="52" y="39" width="16" height="11" rx="2" fill="#F4E6CC"/>
+  <rect x="48" y="50" width="24" height="4" rx="2" fill="#C9923A"/>
+  <!-- Lighthouse tower -->
+  <path d="M52 54 L68 54 L74 92 L46 92 Z" fill="#FFFFFF"/>
+  <!-- Teal stripe on tower -->
+  <path d="M50.3 66 L69.7 66 L71.2 75 L48.8 75 Z" fill="#1B6B7E"/>
+  <!-- Door arch -->
+  <path d="M56 92 L56 83 C56 80 64 80 64 83 L64 92 Z" fill="#0F4C5C"/>
+  <!-- Base wave -->
+  <path d="M32 95 Q46 90 60 95 T88 95" stroke="#C9923A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+</svg>

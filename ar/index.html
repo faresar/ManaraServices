@@ -492,15 +492,16 @@
               <button class="text-sm font-semibold underline hover:text-goldbrand-dark" id="resetFormBtn" type="button">إرسال رسالة أخرى</button>
             </div>
 
-            <form class="space-y-5" id="contactForm" novalidate>
+            <form class="space-y-5" id="contactForm" action="../send-mail.php" method="POST" novalidate>
+              <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-sm font-semibold text-ink mb-1.5" for="fullName">الاسم الكامل <span class="text-safety">*</span></label>
-                  <input class="w-full rounded-xl border border-tealbrand/20 bg-ivory/60 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" id="fullName" placeholder="اكتبي اسمكِ هنا" required type="text" />
+                  <input class="w-full rounded-xl border border-tealbrand/20 bg-ivory/60 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" id="fullName" name="fullName" placeholder="اكتبي اسمكِ هنا" required type="text" />
                 </div>
                 <div>
                   <label class="block text-sm font-semibold text-ink mb-1.5" for="language">اللغة المفضّلة</label>
-                  <select class="w-full rounded-xl border border-tealbrand/20 bg-ivory/60 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" id="language">
+                  <select class="w-full rounded-xl border border-tealbrand/20 bg-ivory/60 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" id="language" name="language">
                     <option value="العربية">العربية</option>
                     <option value="الإنجليزية">الإنجليزية</option>
                   </select>
@@ -510,11 +511,11 @@
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-sm font-semibold text-ink mb-1.5" for="contactValue">البريد الإلكتروني أو رقم الهاتف <span class="text-safety">*</span></label>
-                  <input class="w-full rounded-xl border border-tealbrand/20 bg-ivory/60 px-4 py-3 text-sm text-right focus:outline-none focus:ring-2 focus:ring-tealbrand/30" id="contactValue" placeholder="مثال: email@example.com أو (703) 555-0123" required type="text" />
+                  <input class="w-full rounded-xl border border-tealbrand/20 bg-ivory/60 px-4 py-3 text-sm text-right focus:outline-none focus:ring-2 focus:ring-tealbrand/30" id="contactValue" name="contactValue" placeholder="مثال: email@example.com أو (703) 555-0123" required type="text" />
                 </div>
                 <div>
                   <label class="block text-sm font-semibold text-ink mb-1.5" for="serviceInterest">الخدمة المطلوبة</label>
-                  <select class="w-full rounded-xl border border-tealbrand/20 bg-ivory/60 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" id="serviceInterest">
+                  <select class="w-full rounded-xl border border-tealbrand/20 bg-ivory/60 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" id="serviceInterest" name="serviceInterest">
                     <option value="صوت منارة — ترجمة فورية / مكالمة جماعية">صوت منارة — ترجمة فورية / مكالمة جماعية</option>
                     <option value="خط منارة — استشارة 30 دقيقة ($25)">خط منارة — استشارة 30 دقيقة ($25)</option>
                     <option value="خط منارة — استشارة 60 دقيقة ($45)">خط منارة — استشارة 60 دقيقة ($45)</option>
@@ -528,12 +529,13 @@
 
               <div>
                 <label class="block text-sm font-semibold text-ink mb-1.5" for="message">كيف يمكننا مساعدتكِ؟</label>
-                <textarea class="w-full rounded-xl border border-tealbrand/20 bg-ivory/60 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" id="message" placeholder="اكتبي نبذة مختصرة عن استفساركِ أو الموعد المفضّل..." rows="4"></textarea>
+                <textarea class="w-full rounded-xl border border-tealbrand/20 bg-ivory/60 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" id="message" name="message" placeholder="اكتبي نبذة مختصرة عن استفساركِ أو الموعد المفضّل..." rows="4"></textarea>
               </div>
 
               <div class="hidden text-sm text-safety font-medium" id="formError"></div>
 
-              <button class="bg-tealbrand hover:bg-tealbrand-dark text-white font-semibold px-8 py-3.5 rounded-full shadow-soft transition w-full sm:w-auto" type="submit">
+              <p class="text-xs text-muted">يرجى عدم كتابة معلومات طبية أو قانونية حساسة في هذا النموذج؛ يكفي ذكر الاسم وطريقة التواصل والخدمة المطلوبة.</p>
+              <button id="submitBtn" class="bg-tealbrand hover:bg-tealbrand-dark text-white font-semibold px-8 py-3.5 rounded-full shadow-soft transition w-full sm:w-auto" type="submit">
                 إرسال الاستفسار
               </button>
             </form>
@@ -580,25 +582,44 @@
       });
     });
 
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       const name = document.getElementById('fullName').value.trim();
       const contactValue = document.getElementById('contactValue').value.trim();
       const service = document.getElementById('serviceInterest').value;
       const err = document.getElementById('formError');
+      const btn = document.getElementById('submitBtn');
+
       if (!name || !contactValue) {
         err.textContent = 'يرجى إدخال الاسم الكامل والبريد الإلكتروني أو رقم الهاتف.';
         err.classList.remove('hidden');
         return;
       }
       err.classList.add('hidden');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'جاري الإرسال...';
+
       try {
-        localStorage.setItem('manara_inquiry', JSON.stringify({ name, contactValue, service }));
-      } catch (_) {}
-      document.getElementById('formSuccessText').textContent =
-        `استلمنا استفساركِ حول «${service}»، يا ${name}. سنتواصل معكِ عبر ${contactValue} خلال ساعات العمل.`;
-      this.classList.add('hidden');
-      document.getElementById('formSuccess').classList.remove('hidden');
+        const res = await fetch('../send-mail.php', {
+          method: 'POST',
+          body: new FormData(this)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'تعذر إرسال الرسالة حالياً.');
+        }
+        document.getElementById('formSuccessText').textContent =
+          `استلمنا استفساركِ حول «${service}»، يا ${name}. سنتواصل معكِ عبر ${contactValue} خلال ساعات العمل.`;
+        this.classList.add('hidden');
+        document.getElementById('formSuccess').classList.remove('hidden');
+      } catch (ex) {
+        err.textContent = 'تعذر الإرسال حالياً. يرجى مراسلتنا مباشرة على info@manaracommunityservices.com.';
+        err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
     });
 
     document.getElementById('resetFormBtn').addEventListener('click', () => {

@@ -41,6 +41,510 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tealbrand: {
+              DEFAULT: '#0F4C5C',
+              dark: '#0A3743',
+              light: '#1B6B7E',
+              soft: '#EBF3F5'
+            },
+            goldbrand: {
+              DEFAULT: '#C9923A',
+              light: '#F4E6CC',
+              dark: '#A47427'
+            },
+            ivory: '#FAF8F4',
+            sand: '#F3EEE6',
+            ink: '#1E293B',
+            muted: '#4A5B6B',
+            safety: {
+              DEFAULT: '#A94438',
+              soft: '#FCF3F2',
+              border: '#EBCAC6'
+            }
+          },
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+            display: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 76, 92, 0.12)',
+            card: '0 4px 20px -4px rgba(15, 76, 92, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #FAF8F4;
+      color: #1E293B;
+      font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+      line-height: 1.85;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1 { line-height: 1.5 !important; letter-spacing: 0 !important; }
+    h2 { line-height: 1.5 !important; letter-spacing: 0 !important; }
+    h3 { line-height: 1.55 !important; letter-spacing: 0 !important; }
+    p, li { line-height: 1.9; }
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    section[id] { scroll-margin-top: 6rem; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-right">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-tealbrand text-white text-xs sm:text-sm py-2.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+        <a class="hover:text-goldbrand-light transition inline-flex items-center gap-1.5" href="mailto:info@manaracommunityservices.com">
+          <strong class="font-semibold">البريد الإلكتروني:</strong>
+          <span class="ltr-num font-medium" dir="ltr">info@manaracommunityservices.com</span>
+        </a>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <a class="hover:text-goldbrand-light transition inline-flex items-center gap-1.5" href="tel:7036721320">
+          <strong class="font-semibold">للاستفسار (هاتف / رسائل):</strong>
+          <span class="ltr-num font-medium" dir="ltr">(703) 672-1320</span>
+        </a>
+      </div>
+      <div class="inline-flex items-center gap-2 text-goldbrand-light font-medium">
+        <span aria-hidden="true" class="text-base leading-none">🇺🇸</span>
+        <span>نخدم النساء والأسر في جميع الولايات الأمريكية</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b border-tealbrand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <a class="flex items-center gap-3 text-right group" href="#top">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-2 border-goldbrand/70 shadow-sm flex items-center justify-center overflow-hidden flex-shrink-0 p-1">
+          <img alt="شعار منارة لخدمات المجتمع" class="w-full h-full object-contain" src="../images/manara-logo-enhanced.png" />
+        </div>
+        <div class="leading-snug">
+          <div class="text-xl sm:text-2xl font-bold text-tealbrand group-hover:text-tealbrand-light transition">منارة</div>
+          <div class="text-xs text-muted font-medium">لخدمات المجتمع</div>
+        </div>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-7 text-sm font-medium text-muted">
+        <a class="hover:text-tealbrand transition" href="#services">خدماتنا</a>
+        <a class="hover:text-tealbrand transition" href="#pricing">الأسعار</a>
+        <a class="hover:text-tealbrand transition" href="#how-it-works">كيف نعمل</a>
+        <a class="hover:text-tealbrand transition" href="#faq">أسئلة شائعة</a>
+        <a class="hover:text-tealbrand transition" href="#resources">أرقام الطوارئ</a>
+      </nav>
+
+      <div class="hidden sm:flex items-center gap-4">
+        <a class="text-sm font-semibold text-tealbrand hover:text-goldbrand-dark underline underline-offset-4 transition" href="../en/index.html" lang="en">English</a>
+        <a class="bg-tealbrand hover:bg-tealbrand-dark text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-sm transition" href="#contact">
+          تواصلي معنا
+        </a>
+      </div>
+
+      <button aria-expanded="false" aria-label="فتح القائمة" class="lg:hidden p-2 rounded-lg text-tealbrand hover:bg-tealbrand-soft transition" id="mobileMenuBtn" type="button">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="hidden lg:hidden bg-white border-t border-tealbrand/10 px-4 py-4 shadow-lg" id="mobileMenu">
+      <div class="flex flex-col space-y-1.5 text-sm font-medium">
+        <a class="mobile-link px-3 py-2.5 rounded-lg hover:bg-tealbrand-soft text-ink" href="#services">خدماتنا</a>
+        <a class="mobile-link px-3 py-2.5 rounded-lg hover:bg-tealbrand-soft text-ink" href="#pricing">الأسعار</a>
+        <a class="mobile-link px-3 py-2.5 rounded-lg hover:bg-tealbrand-soft text-ink" href="#how-it-works">كيف نعمل</a>
+        <a class="mobile-link px-3 py-2.5 rounded-lg hover:bg-tealbrand-soft text-ink" href="#faq">أسئلة شائعة</a>
+        <a class="mobile-link px-3 py-2.5 rounded-lg hover:bg-tealbrand-soft text-ink" href="#resources">أرقام الطوارئ والدعم</a>
+        <a class="mobile-link px-3 py-2.5 rounded-lg bg-tealbrand text-white font-semibold text-center mt-2" href="#contact">تواصلي معنا</a>
+        <div class="pt-2 mt-2 border-t border-tealbrand/10">
+          <a class="mobile-link block px-3 py-2.5 rounded-lg text-tealbrand font-semibold hover:bg-tealbrand-soft" href="../en/index.html" lang="en">English</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1" id="top">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2.5 bg-white border border-tealbrand/15 rounded-full py-1.5 px-4 shadow-sm text-xs sm:text-sm font-semibold text-tealbrand">
+            <span aria-hidden="true" class="text-base leading-none">🇺🇸</span>
+            <span>منارة لخدمات المجتمع • خدمة عن بُعد في جميع أنحاء أمريكا</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-tealbrand">
+            دعم وإرشاد عملي <span class="text-goldbrand-dark">بالعربية والإنجليزية</span> في الولايات المتحدة
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted leading-[1.9] max-w-xl">
+            نقدّم للنساء والأسر الناطقة بالعربية في الولايات المتحدة ترجمة فورية — بما يشمل الانضمام إلى المكالمات الجماعية بين طرفين — واستشارات فردية عملية، وإرشاداً للوصول إلى الخدمات الصحية والاجتماعية والتعليمية بسرية تامة.
+          </p>
+
+          <div class="flex flex-wrap gap-3.5 pt-1">
+            <a class="bg-tealbrand hover:bg-tealbrand-dark text-white font-semibold px-7 py-3.5 rounded-full shadow-soft transition" href="#contact">
+              راسلينا عبر البريد الإلكتروني
+            </a>
+            <a class="bg-white hover:bg-sand text-tealbrand border border-tealbrand/20 font-semibold px-6 py-3.5 rounded-full transition" href="#services">
+              استكشفي الخدمات
+            </a>
+          </div>
+
+          <p class="text-xs sm:text-sm text-muted">
+            تفضّلين الاستفسار بالهاتف أو رسالة نصية؟ يمكنكِ التواصل على <a class="font-semibold text-tealbrand hover:underline ltr-num" dir="ltr" href="tel:7036721320">(703) 672-1320</a> وسنرد عليكِ خلال ساعات العمل.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs sm:text-sm text-muted font-medium">
+            <span class="inline-flex items-center gap-1.5"><span class="text-goldbrand-dark font-bold">✓</span> سرية وخصوصية تامة</span>
+            <span class="inline-flex items-center gap-1.5"><span class="text-goldbrand-dark font-bold">✓</span> بالعربية والإنجليزية</span>
+            <span class="inline-flex items-center gap-1.5"><span class="text-goldbrand-dark font-bold">✓</span> عبر الهاتف أو الفيديو</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl overflow-hidden shadow-soft border-4 border-white">
+            <img alt="مجموعة متنوعة من النساء يتبادلن الحديث والدعم في جلسة مجتمعية دافئة" class="w-full h-auto object-cover" src="../images/manara-community-circle.jpg" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OUR SERVICES ==================== -->
+    <section class="bg-white border-y border-tealbrand/10 py-16 lg:py-20" id="services">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl space-y-2.5">
+          <span class="text-xs sm:text-sm font-bold text-goldbrand-dark">كيف نساعدكِ؟</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-tealbrand">خمس خدمات عملية تناسب احتياجاتكِ اليومية</h2>
+          <p class="text-muted text-base leading-[1.85]">سواء كنتِ بحاجة لمترجمة تنضم معكِ في مكالمة مهمة، أو توجيه لمعرفة من أين تبدئين في أمريكا، نحن هنا لمساندتكِ.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <article class="bg-ivory rounded-3xl p-7 sm:p-9 border border-tealbrand/10 shadow-card flex flex-col justify-between space-y-5">
+            <div class="space-y-3.5">
+              <div>
+                <div class="text-xs font-bold text-goldbrand-dark mb-1">1. صوت منارة</div>
+                <h3 class="text-xl sm:text-2xl font-bold text-tealbrand">الترجمة الفورية والمكالمات الجماعية (عربي – إنجليزي)</h3>
+              </div>
+              <p class="text-sm sm:text-base text-muted leading-[1.9]">
+                يمكننا الانضمام معكِ في <strong>مكالمة جماعية (ثلاثية) عبر الهاتف أو الفيديو</strong> للترجمة الفورية المباشرة بينكِ وبين الطرف الآخر — مثل الطبيب، المدرسة، شركة التأمين، أو الجهات الحكومية — مع الحفاظ الكامل على الدقة والسرية.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-tealbrand/10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink">
+              <span><strong class="font-semibold text-tealbrand">اللغات:</strong> العربية والإنجليزية</span>
+              <span><strong class="font-semibold text-tealbrand">الطريقة:</strong> مكالمة جماعية (هاتف أو فيديو)</span>
+            </div>
+          </article>
+
+          <article class="bg-ivory rounded-3xl p-7 sm:p-9 border border-tealbrand/10 shadow-card space-y-3.5">
+            <div>
+              <div class="text-xs font-bold text-goldbrand-dark mb-1">2. خط منارة</div>
+              <h3 class="text-xl sm:text-2xl font-bold text-tealbrand">استشارات فردية وتوجيه عملي</h3>
+            </div>
+            <p class="text-sm sm:text-base text-muted leading-[1.9]">
+              جلسة فردية نسمع فيها وضعكِ وأسئلتكِ، نرتّب معكِ الأولويات، ونرسم خطوات عملية واضحة للتعامل مع الأنظمة الجديدة في الولايات المتحدة أو استكشاف فرص التعليم والعمل.
+            </p>
+            <p class="text-xs sm:text-sm text-muted bg-white border border-tealbrand/10 rounded-xl px-4 py-3 leading-relaxed">
+              ملاحظة: الاستشارات إرشادية ومعلوماتية فقط، ولا تُعدّ استشارات طبية أو نفسية أو قانونية أو تتعلق بالهجرة أو الشؤون المالية.
+            </p>
+          </article>
+        </div>
+
+        <article class="bg-ivory rounded-3xl border border-tealbrand/10 shadow-soft overflow-hidden grid lg:grid-cols-12">
+          <div class="lg:col-span-7 p-7 sm:p-10 space-y-4">
+            <div>
+              <div class="text-xs font-bold text-goldbrand-dark mb-1">3. دليل منارة</div>
+              <h3 class="text-xl sm:text-2xl font-bold text-tealbrand">الإرشاد للخدمات والموارد في أمريكا</h3>
+            </div>
+            <p class="text-sm sm:text-base text-muted leading-[1.9]">
+              نساعدكِ على معرفة الجهات الموثوقة وشرح خطوات التقديم والوصول إلى الخدمات الأساسية، ومنها:
+            </p>
+            <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm sm:text-base text-muted">
+              <li class="flex items-start gap-2.5"><span class="text-goldbrand-dark font-bold mt-0.5">•</span><span>الرعاية الصحية والتأمين الصحي</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-goldbrand-dark font-bold mt-0.5">•</span><span>برامج المساعدة مثل <span class="ltr-num" dir="ltr">Medicaid</span> و<span class="ltr-num" dir="ltr">SNAP</span></span></li>
+              <li class="flex items-start gap-2.5"><span class="text-goldbrand-dark font-bold mt-0.5">•</span><span>السكن والخدمات المجتمعية المحلية</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-goldbrand-dark font-bold mt-0.5">•</span><span>التسجيل في المدارس وموارد الأسرة</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-goldbrand-dark font-bold mt-0.5">•</span><span>موارد دعم النساء والسلامة الأسرية</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-goldbrand-dark font-bold mt-0.5">•</span><span>الإحالة إلى موارد مجتمعية لشؤون الهجرة</span></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-5 bg-sand">
+            <img alt="امرأتان تتعاونان أمام جهاز حاسوب محمول لتصفح الموارد التعليمية والمهنية" class="w-full h-full min-h-[260px] object-cover" src="../images/manara-learn-women-collaborating.jpg" />
+          </div>
+        </article>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <article class="bg-ivory rounded-3xl p-7 sm:p-9 border border-tealbrand/10 shadow-card space-y-3.5">
+            <div>
+              <div class="text-xs font-bold text-goldbrand-dark mb-1">4. تعلّم منارة</div>
+              <h3 class="text-xl sm:text-2xl font-bold text-tealbrand">التعليم والمهارات والاستعداد للعمل</h3>
+            </div>
+            <p class="text-sm sm:text-base text-muted leading-[1.9]">
+              نصل النساء بموارد تعلّم اللغة الإنجليزية، ومهارات الحاسوب، والتدريب المهني، وإعداد السيرة الذاتية، واستكشاف فرص العمل والعمل عن بُعد لتعزيز الاستقلال الاقتصادي.
+            </p>
+          </article>
+
+          <article class="bg-ivory rounded-3xl p-7 sm:p-9 border border-tealbrand/10 shadow-card space-y-3.5">
+            <div>
+              <div class="text-xs font-bold text-goldbrand-dark mb-1">5. حلقة منارة</div>
+              <h3 class="text-xl sm:text-2xl font-bold text-tealbrand">المجتمع والتواصل الداعم</h3>
+            </div>
+            <p class="text-sm sm:text-base text-muted leading-[1.9]">
+              ورش عمل تثقيفية، ولقاءات حوارية للنساء، وجلسات تعريفية مع مؤسسات مجتمعية لتبادل الخبرات وبناء شبكة دعم حقيقية.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRICING ==================== -->
+    <section class="py-16 lg:py-20" id="pricing">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+          <span class="text-xs sm:text-sm font-bold text-goldbrand-dark">شفافية كاملة</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-tealbrand">أسعار الاستشارات الفردية</h2>
+          <p class="text-muted text-base leading-[1.85]">رسوم واضحة ومناسبة لجلسات «خط منارة» الاستشارية عبر الهاتف أو الفيديو.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          <div class="rounded-3xl border border-tealbrand/20 bg-white p-8 sm:p-9 text-center shadow-card space-y-3">
+            <p class="text-sm font-semibold text-muted">جلسة لمدة <span class="ltr-num" dir="ltr">30</span> دقيقة</p>
+            <p class="text-5xl font-bold text-tealbrand py-1"><span class="ltr-num" dir="ltr">$25</span></p>
+            <p class="text-sm sm:text-base text-muted leading-[1.85]">مناسبة للاستفسارات السريعة وتحديد الخطوة العملية التالية.</p>
+            <div class="pt-3">
+              <a class="inline-block bg-tealbrand-soft hover:bg-tealbrand hover:text-white text-tealbrand font-semibold text-sm px-6 py-2.5 rounded-full transition" href="#contact">اطلبي جلسة 30 دقيقة</a>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border-2 border-goldbrand/60 bg-white p-8 sm:p-9 text-center shadow-soft space-y-3">
+            <p class="text-sm font-semibold text-goldbrand-dark">جلسة لمدة <span class="ltr-num" dir="ltr">60</span> دقيقة</p>
+            <p class="text-5xl font-bold text-tealbrand py-1"><span class="ltr-num" dir="ltr">$45</span></p>
+            <p class="text-sm sm:text-base text-muted leading-[1.85]">وقت أوسع لمناقشة وضعكِ بالتفصيل، واستكشاف الموارد، ووضع خطة واضحة.</p>
+            <div class="pt-3">
+              <a class="inline-block bg-tealbrand hover:bg-tealbrand-dark text-white font-semibold text-sm px-6 py-2.5 rounded-full transition" href="#contact">اطلبي جلسة 60 دقيقة</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center text-sm text-muted mt-7 max-w-2xl mx-auto leading-[1.85]">
+          لا يوجد دفع فوري على الموقع: نتفق معكِ أولاً على الموعد المناسب عبر البريد الإلكتروني أو الرسائل، ثم نرسل فاتورة الدفع لتأكيد الجلسة.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section class="bg-white border-y border-tealbrand/10 py-16 lg:py-20" id="how-it-works">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="space-y-2">
+          <span class="text-xs sm:text-sm font-bold text-goldbrand-dark">بكل بساطة</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-tealbrand">كيف تبدئين معنا في 3 خطوات؟</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-ivory rounded-2xl p-7 border border-tealbrand/10 shadow-card space-y-2.5">
+            <div class="text-3xl font-bold text-goldbrand ltr-num" dir="ltr">01</div>
+            <h3 class="font-bold text-lg text-tealbrand">راسلينا عبر البريد</h3>
+            <p class="text-sm sm:text-base text-muted leading-[1.85]">استخدمي نموذج البريد الجاهز أدناه لإرسال استفساركِ (أو اتركي رسالة هاتفية/نصية على <span class="ltr-num font-semibold text-ink" dir="ltr">(703) 672-1320</span>).</p>
+          </div>
+
+          <div class="bg-ivory rounded-2xl p-7 border border-tealbrand/10 shadow-card space-y-2.5">
+            <div class="text-3xl font-bold text-goldbrand ltr-num" dir="ltr">02</div>
+            <h3 class="font-bold text-lg text-tealbrand">نحدد الخدمة والموعد</h3>
+            <p class="text-sm sm:text-base text-muted leading-[1.85]">نتفق معكِ على الخدمة المناسبة، ووسيلة اللقاء (هاتف، مكالمة جماعية، أو رابط فيديو آمن)، ونرسل فاتورة الدفع لتأكيد الحجز.</p>
+          </div>
+
+          <div class="bg-ivory rounded-2xl p-7 border border-tealbrand/10 shadow-card space-y-2.5">
+            <div class="text-3xl font-bold text-goldbrand ltr-num" dir="ltr">03</div>
+            <h3 class="font-bold text-lg text-tealbrand">تبدئين جلستكِ بوضوح</h3>
+            <p class="text-sm sm:text-base text-muted leading-[1.85]">نلتقي في الموعد المحدد بسرية تامة لنقدّم لكِ الترجمة أو الإرشاد العملي والخطوات التالية التي تحتاجينها.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ & PRIVACY ==================== -->
+    <section class="py-16 lg:py-20" id="faq">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="space-y-2">
+              <span class="text-xs sm:text-sm font-bold text-goldbrand-dark">إجابات سريعة</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-tealbrand">أسئلة شائعة قبل التواصل</h2>
+            </div>
+
+            <div class="space-y-4">
+              <div class="bg-white rounded-2xl p-6 border border-tealbrand/10 shadow-card space-y-1.5">
+                <h3 class="font-bold text-base sm:text-lg text-tealbrand">هل خدمات منارة متاحة في ولايتي؟</h3>
+                <p class="text-sm sm:text-base text-muted leading-[1.85]">نعم 🇺🇸. نقدّم جميع خدماتنا عن بُعد عبر الهاتف ومكالمات الفيديو للنساء والأسر في جميع الولايات الأمريكية.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-6 border border-tealbrand/10 shadow-card space-y-1.5">
+                <h3 class="font-bold text-base sm:text-lg text-tealbrand">هل يمكنكم الانضمام في مكالمة جماعية للترجمة بين طرفين؟</h3>
+                <p class="text-sm sm:text-base text-muted leading-[1.85]">نعم. نشارك في المكالمات الجماعية (الثلاثية) عبر الهاتف أو الفيديو للترجمة الفورية المباشرة بينكِ وبين الطبيب أو المدرسة أو أي جهة خدمية.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-6 border border-tealbrand/10 shadow-card space-y-1.5">
+                <h3 class="font-bold text-base sm:text-lg text-tealbrand">هل معلوماتي ومحادثاتي سرية؟</h3>
+                <p class="text-sm sm:text-base text-muted leading-[1.85]">نعم. نلتزم بالسرية التامة ونتعامل مع بياناتكِ الشخصية وفق متطلبات الخصوصية المعمول بها، بما في ذلك معايير <span class="ltr-num font-medium" dir="ltr">HIPAA</span> عند انطباقها، ولا نستخدم نماذج خارجية لتخزين بياناتكِ على الموقع.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-sand/70 rounded-3xl p-7 sm:p-8 border border-tealbrand/10 space-y-3">
+              <h3 class="text-xl font-bold text-tealbrand">حدود دورنا</h3>
+              <p class="text-sm sm:text-base text-muted leading-[1.9]">
+                تقدّم منارة لخدمات المجتمع الدعم اللغوي، والتوجيه المعلوماتي، والإرشاد نحو الموارد، والدعم التعليمي. ولا تُعدّ خدماتنا بديلاً عن الأطباء المرخّصين، أو المحامين، أو المستشارين الماليين، أو خدمات الطوارئ.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EMERGENCY RESOURCES ==================== -->
+    <section class="bg-white border-y border-tealbrand/10 py-14 lg:py-16" id="resources">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="max-w-3xl space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-bold text-tealbrand">أرقام الطوارئ والدعم الفوري في الولايات المتحدة</h2>
+          <p class="text-muted text-sm sm:text-base leading-[1.85]">
+            منارة لا تقدّم تدخلاً في حالات الطوارئ أو الرعاية الطبية. إذا كنتِ بحاجة لمساعدة عاجلة، يُرجى التواصل مباشرة مع الأرقام التالية:
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="bg-safety-soft border border-safety-border rounded-2xl p-6 space-y-2">
+            <div class="text-xs font-bold text-safety">في حالة الخطر الفوري</div>
+            <p class="text-2xl font-bold text-safety">اتصلي بالرقم <a class="underline ltr-num" dir="ltr" href="tel:911">911</a></p>
+            <p class="text-sm text-ink leading-[1.8]">إذا كنتِ في خطر فوري، اتصلي فوراً برقم الطوارئ <span class="ltr-num font-semibold" dir="ltr">911</span>.</p>
+          </div>
+
+          <div class="bg-safety-soft border border-safety-border rounded-2xl p-6 space-y-2">
+            <div class="text-xs font-bold text-safety">دعم حالات العنف الأسري</div>
+            <p class="text-xl font-bold text-ink">
+              <a class="text-safety underline ltr-num" dir="ltr" href="tel:18007997233">1-800-799-7233</a>
+            </p>
+            <p class="text-sm text-ink leading-[1.8]">
+              للدعم السري في الولايات المتحدة، اتصلي على <span class="ltr-num font-semibold" dir="ltr">1-800-799-7233</span> أو أرسلي كلمة <strong class="ltr-num" dir="ltr">START</strong> إلى <strong class="ltr-num" dir="ltr">88788</strong>.
+            </p>
+          </div>
+
+          <div class="bg-tealbrand-soft border border-tealbrand/15 rounded-2xl p-6 space-y-2">
+            <div class="text-xs font-bold text-tealbrand">أزمات الصحة النفسية</div>
+            <p class="text-xl font-bold text-tealbrand">اتصلي أو راسلي <a class="underline ltr-num" dir="ltr" href="tel:988">988</a></p>
+            <p class="text-sm text-ink leading-[1.8]">
+              للدعم الفوري في أزمات الصحة النفسية، اتصلي أو أرسلي رسالة نصية إلى <span class="ltr-num font-semibold" dir="ltr">988</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT US (Email Template — No Third-Party Form) ==================== -->
+    <section class="py-16 lg:py-24" id="contact">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-2.5">
+            <span class="text-xs sm:text-sm font-bold text-goldbrand-dark">تواصلي معنا</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-tealbrand">أرسلي لنا رسالة وسنرد عليكِ قريباً</h2>
+            <p class="text-muted text-base leading-[1.9]">
+              البريد الإلكتروني هو أسرع وأكثر وسيلة خصوصية للتواصل معنا وترتيب موعدكِ. كما يمكنكِ ترك رسالة نصية أو صوتية وسنعاود التواصل معكِ خلال ساعات العمل.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 sm:p-8 border border-tealbrand/10 shadow-card space-y-4 text-sm sm:text-base">
+            <p class="flex flex-wrap items-center gap-2">
+              <strong class="font-semibold text-tealbrand">البريد الإلكتروني (المفضّل):</strong>
+              <a class="text-ink font-semibold hover:text-tealbrand hover:underline break-all ltr-num" dir="ltr" href="mailto:info@manaracommunityservices.com">info@manaracommunityservices.com</a>
+            </p>
+            <p class="flex flex-wrap items-center gap-2">
+              <strong class="font-semibold text-tealbrand">للاستفسار (هاتف / رسائل):</strong>
+              <a class="text-ink font-semibold hover:text-tealbrand hover:underline ltr-num" dir="ltr" href="tel:7036721320">(703) 672-1320</a>
+            </p>
+            <p>
+              <strong class="font-semibold text-tealbrand">ساعات الرد والعمل:</strong>
+              الاثنين – الجمعة، <span class="ltr-num" dir="ltr">8:00</span> صباحاً – <span class="ltr-num" dir="ltr">8:00</span> مساءً (بتوقيت شرق أمريكا)
+            </p>
+            <p>
+              <strong class="font-semibold text-tealbrand">نطاق الخدمة:</strong>
+              <span aria-hidden="true">🇺🇸</span> جميع الولايات الأمريكية (بالعربية والإنجليزية)
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-3xl p-7 sm:p-10 border border-tealbrand/10 shadow-soft space-y-6">
+            <div class="space-y-2">
+              <h3 class="text-2xl font-bold text-tealbrand">نموذج رسالة البريد الإلكتروني</h3>
+              <p class="text-sm sm:text-base text-muted leading-[1.85]">
+                للحفاظ على خصوصيتكِ وعدم تخزين بياناتكِ لدى أي طرف ثالث، يمكنكِ الضغط على الزر أدناه لفتح رسالة بريد جاهزة، أو نسخ النموذج ولصقه في بريدكِ الإلكتروني.
+              </p>
+            </div>
+
+            <div class="bg-ivory border border-tealbrand/15 rounded-2xl p-5 sm:p-6 space-y-2 text-sm text-ink leading-[1.9]" id="emailTemplateBox">
+              <div class="text-xs font-bold text-goldbrand-dark mb-1">نموذج مقترح للرسالة:</div>
+              <p><strong class="text-tealbrand">الاسم:</strong> [اكتبي اسمكِ هنا]</p>
+              <p><strong class="text-tealbrand">اللغة المفضّلة:</strong> العربية / الإنجليزية</p>
+              <p><strong class="text-tealbrand">الخدمة المطلوبة:</strong> (مثال: ترجمة مكالمة جماعية، استشارة 30 دقيقة، إرشاد للخدمات)</p>
+              <p><strong class="text-tealbrand">الوقت المناسب للتواصل:</strong> [الأيام والساعات المناسبة لكِ]</p>
+              <p><strong class="text-tealbrand">رقم الهاتف (اختياري):</strong> [إذا كنتِ تفضّلين الرد برسالة نصية أو مكالمة]</p>
+            </div>
+
+            <p class="text-xs text-muted bg-sand/70 rounded-xl px-4 py-3 leading-relaxed">
+              <strong>ملاحظة للخصوصية:</strong> يُرجى عدم كتابة معلومات طبية أو قانونية أو شخصية حساسة في البريد الأولي؛ يكفي ذكر اسمكِ، والخدمة المطلوبة، والوقت المناسب للتواصل.
+            </p>
+
+            <div class="flex flex-wrap gap-3">
+              <a class="bg-tealbrand hover:bg-tealbrand-dark text-white font-semibold px-7 py-3.5 rounded-full shadow-soft transition inline-flex items-center justify-center" id="openEmailBtn" href="mailto:info@manaracommunityservices.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%AC%D8%AF%D9%8A%D8%AF%20%E2%80%94%20%D9%85%D9%86%D8%A7%D8%B1%D8%A9%20%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9&body=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%0A%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%20%0A%D8%A7%D9%84%D9%84%D8%BA%D8%A9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%91%D9%84%D8%A9%3A%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%0A%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8%D8%A9%3A%20%0A%D8%A7%D9%84%D9%88%D9%82%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%D9%84%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%3A%20%0A%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D9%87%D8%A7%D8%AA%D9%81%20(%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%D9%8A)%3A%20">
+                افتحي رسالة بريد جاهزة
+              </a>
+              <button class="bg-white hover:bg-sand text-tealbrand border border-tealbrand/20 font-semibold px-6 py-3.5 rounded-full transition" id="copyTemplateBtn" type="button">
+                نسخ نموذج الرسالة
+              </button>
+              <button class="bg-white hover:bg-sand text-muted border border-tealbrand/15 font-medium px-5 py-3.5 rounded-full transition text-sm" id="copyEmailBtn" type="button">
+                نسخ البريد الإلكتروني
+              </button>
+            </div>
+            <p class="hidden text-sm font-semibold text-tealbrand" id="copyFeedback"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-tealbrand-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-full bg-white border-2 border-goldbrand/70 flex items-center justify-center overflow-hidden flex-shrink-0 p-1">
+          <img alt="شعار منارة لخدمات المجتمع" class="w-full h-full object-contain" src="../images/manara-logo-enhanced.png" />
+        </div>
+        <div>
+          <div class="text-lg font-bold">منارة لخدمات المجتمع</div>
+          <div class="text-sm text-goldbrand-light mt-0.5">🇺🇸 نخدم النساء والأسر الناطقة بالعربية في جميع الولايات الأمريكية</div>
+        </div>
+      </div>
+
+      <div class="text-xs sm:text-sm text-white/80 text-center sm:text-left space-y-1.5">
+        <p class="flex flex-wrap items-center justify-center sm:justify-end gap-2">
+          <a class="hover:text-goldbrand-light transition ltr-num" dir="ltr" href="mailto:info@manaracommunityservices.com">info@manaracommunityservices.com</a>
+          <span class="text-white/30">|</span>
+          <a class="hover:text-goldbrand-light transition ltr-num" dir="ltr" href="tel:7036721320">(703) 672-1320</a>
+        </p>
+        <p>الاثنين – الجمعة، <span class="ltr-num" dir="ltr">8:00</span> ص – <span class="ltr-num" dir="ltr">8:00</span> م (بتوقيت شرق أمريكا) &nbsp;|&nbsp; العربية والإنجليزية</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     mobileBtn.addEventListener('click', () => {
@@ -63,13 +567,7 @@
     }
 
     document.getElementById('copyTemplateBtn').addEventListener('click', () => {
-      const tpl = "السلام عليكم،
-
-الاسم: 
-اللغة المفضّلة: العربية
-الخدمة المطلوبة: 
-الوقت المناسب للتواصل: 
-رقم الهاتف (اختياري): ";
+      const tpl = "السلام عليكم،\n\nالاسم: \nاللغة المفضّلة: العربية\nالخدمة المطلوبة: \nالوقت المناسب للتواصل: \nرقم الهاتف (اختياري): ";
       navigator.clipboard.writeText(tpl).then(() => showFeedback('تم نسخ نموذج الرسالة! يمكنكِ لصقه في بريدكِ الإلكتروني.'));
     });
 
